@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>แสงไฟยามค่ำคืน ประเทศไทย 2019–2024</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500&family=Noto+Serif+Thai:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">Thailand <span>Light</span> Atlas</a>
+  <div class="nav-right">
+    <span class="nav-pill">154479 · Cartographic Design</span>
+    <button class="theme-toggle" id="themeBtn" title="Toggle theme">
+      <svg id="iconSun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      <svg id="iconMoon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display:none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO — ชื่อแผนที่ + วัตถุประสงค์ + แรงบันดาลใจ -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <canvas id="heroCanvas" class="hero-canvas"></canvas>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">154479 การออกแบบแผนที่ · Cartographic Design</div>
+    <h1>แสงไฟ<em>ยามค่ำคืน</em><br>ประเทศไทย</h1>
+
+    <div class="hero-cards">
+      <div class="hero-card">
+        <div class="hero-card-label">วัตถุประสงค์</div>
+        <p>ศึกษาการเปลี่ยนแปลงแสงไฟและการใช้ที่ดินในประเทศไทย ระหว่างปี 2019–2024 ผ่านข้อมูลดาวเทียม เพื่อสะท้อนการขยายตัวของเมืองและกิจกรรมของมนุษย์</p>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-label">แรงบันดาลใจ</div>
+        <p>แสงไฟยามค่ำคืนเป็นตัวแทนของกิจกรรมมนุษย์ที่มองเห็นได้จากอวกาศ การเปรียบเทียบในช่วง Dry Season เดียวกันช่วยลดตัวแปรรบกวน ทำให้เห็นการเปลี่ยนแปลงที่แท้จริง</p>
+      </div>
+    </div>
+
+    <a class="hero-cta" href="#map">ดูแผนที่ ↓</a>
+  </div>
+
+  <div class="hero-glow"></div>
+
+  <div class="hero-year-badge">
+    <span class="hero-year">2019</span>
+    <span class="hero-year-sep">—</span>
+    <span class="hero-year">2024</span>
+  </div>
+</section>
+
+<!-- MAP — Before/After Slider -->
+<section class="map-section" id="map">
+  <div class="section-header">
+    <div>
+      <div class="section-label">ลากเพื่อเปรียบเทียบ</div>
+      <div class="section-title">2019 กับ 2024</div>
+    </div>
+  </div>
+
+  <div class="dual-slider-layout">
+
+    <!-- Slider: Night Lights -->
+    <div class="slider-col">
+      <div class="slider-col-title">Night Lights · แสงไฟยามค่ำคืน</div>
+      <div class="map-compare-wrap" id="wrapNL">
+        <div class="compare-label left-label">2019</div>
+        <div class="compare-label right-label">2024</div>
+        <img class="map-img-base" id="nlAfter"  src="images/NL_2024.png" alt="NL 2024" />
+        <div class="map-img-overlay" id="overlayNL">
+          <img id="nlBefore" src="images/NL_2019.png" alt="NL 2019" />
+        </div>
+        <div class="slider-divider" id="dividerNL">
+          <div class="slider-handle">
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
+              <path d="M6 4L2 10L6 16" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M14 4L18 10L14 16" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+        <div class="north-arrow"><div class="arrow-up"></div><div class="n-letter">N</div></div>
+        <div class="map-scale-bar">
+          <div class="scale-bar-track">
+            <div class="scale-seg"></div><div class="scale-seg"></div>
+            <div class="scale-seg"></div><div class="scale-seg"></div>
+          </div>
+          <div class="scale-ticks">
+            <span class="scale-tick">0</span><span class="scale-tick">200</span>
+            <span class="scale-tick">400</span><span class="scale-tick">600 km</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slider: Land Use -->
+    <div class="slider-col">
+      <div class="slider-col-title">Land Use · การใช้ที่ดิน</div>
+      <div class="map-compare-wrap" id="wrapLU">
+        <div class="compare-label left-label">2019</div>
+        <div class="compare-label right-label">2024</div>
+        <img class="map-img-base" id="luAfter"  src="images/LU_2024.png" alt="LU 2024" />
+        <div class="map-img-overlay" id="overlayLU">
+          <img id="luBefore" src="images/LU_2019.png" alt="LU 2019" />
+        </div>
+        <div class="slider-divider" id="dividerLU">
+          <div class="slider-handle">
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
+              <path d="M6 4L2 10L6 16" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M14 4L18 10L14 16" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+        <div class="map-scale-bar">
+          <div class="scale-bar-track">
+            <div class="scale-seg"></div><div class="scale-seg"></div>
+            <div class="scale-seg"></div><div class="scale-seg"></div>
+          </div>
+          <div class="scale-ticks">
+            <span class="scale-tick">0</span><span class="scale-tick">200</span>
+            <span class="scale-tick">400</span><span class="scale-tick">600 km</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Legend -->
+    <div class="legend-panel">
+      <div class="legend-title">สัญลักษณ์</div>
+      <div class="legend-sub">มีนาคม–เมษายน (Dry Season)</div>
+
+      <div class="legend-section">
+        <div class="legend-section-title">Night Lights · ความเข้มแสงไฟ</div>
+        <div class="gradient-bar"></div>
+        <div class="gradient-labels"><span>มืด (0)</span><span>สว่าง (60+)</span></div>
+      </div>
+
+      <div class="legend-divider"></div>
+
+      <div class="legend-section">
+        <div class="legend-section-title">Land Use · การใช้ที่ดิน</div>
+        <div class="legend-item">
+          <div class="legend-swatch" style="background:#c80000;"></div>
+          <span class="legend-item-label">ชุมชน / สิ่งปลูกสร้าง</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-swatch" style="background:#006400;"></div>
+          <span class="legend-item-label">ป่าไม้</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-swatch" style="background:#808080;"></div>
+          <span class="legend-item-label">พื้นที่อื่น ๆ</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-swatch" style="background:#c4bb00;"></div>
+          <span class="legend-item-label">เกษตรกรรม</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-swatch" style="background:#0066ff;"></div>
+          <span class="legend-item-label">แหล่งน้ำ / นาข้าว</span>
+        </div>
+      </div>
+
+      <div class="legend-divider"></div>
+
+      <div class="source-block">
+        <div class="source-line"><strong>Night Lights:</strong> NOAA VIIRS DNB Monthly V1</div>
+        <div class="source-line"><strong>Land Use:</strong> Google Dynamic World V1 (10m)</div>
+        <div class="source-line"><strong>Boundary:</strong> USDOS LSIB Simple 2017</div>
+        <div class="source-line"><strong>Platform:</strong> Google Earth Engine</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CARTO PRINCIPLES -->
+<section class="principles-section" id="principles">
+  <div class="section-header">
+    <div>
+      <div class="section-label">หลักการออกแบบที่ใช้</div>
+      <div class="section-title">Cartographic Design</div>
+    </div>
+  </div>
+
+  <div class="principles-grid">
+    <div class="principle-card">
+      <div class="pc-num">01</div>
+      <div class="pc-title">Visual Hierarchy</div>
+      <div class="pc-desc">ใช้สีและขนาดจัดลำดับข้อมูล ให้แยก Figure จาก Ground ได้ทันที</div>
+      <span class="pc-tag">Bertin's Variables</span>
+    </div>
+    <div class="principle-card">
+      <div class="pc-num">02</div>
+      <div class="pc-title">Spectral Colour Ramp</div>
+      <div class="pc-desc">Palette มืด→น้ำเงิน→เหลือง→แดง สะท้อนค่า avg_rad ของ VIIRS</div>
+      <span class="pc-tag">Sequential Choropleth</span>
+    </div>
+    <div class="principle-card">
+      <div class="pc-num">03</div>
+      <div class="pc-title">Graphic Scale Bar</div>
+      <div class="pc-desc">มาตราส่วน 0–600 km สลับดำ-ขาว คงที่แม้ย่อขยาย</div>
+      <span class="pc-tag">USGS Standard</span>
+    </div>
+    <div class="principle-card">
+      <div class="pc-num">04</div>
+      <div class="pc-title">North Arrow</div>
+      <div class="pc-desc">วางมุมล่างซ้ายตาม ICA ระบุทิศทางได้ทันที</div>
+      <span class="pc-tag">ICA Guidelines</span>
+    </div>
+    <div class="principle-card">
+      <div class="pc-num">05</div>
+      <div class="pc-title">Legend Design</div>
+      <div class="pc-desc">Swatch ตรงกับค่าบนแผนที่ จัดกลุ่มตามประเภท มี Source ระบุที่มา</div>
+      <span class="pc-tag">MacEachren 1994</span>
+    </div>
+    <div class="principle-card">
+      <div class="pc-num">06</div>
+      <div class="pc-title">Temporal Control</div>
+      <div class="pc-desc">เปรียบเทียบ Dry Season เดียวกัน (มี.ค.–เม.ย.) เพื่อลดตัวแปรรบกวน</div>
+      <span class="pc-tag">Temporal Consistency</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-left">
+    <div class="footer-course">154479 การออกแบบแผนที่ · Cartographic Design</div>
+    <div class="footer-students">
+      <span>660410008 · จิราวดี บานชื่น</span>
+      <span>660410038 · ปาณิตา บุญคำภู</span>
+    </div>
+  </div>
+  <div class="footer-links">
+    <a class="footer-link" href="#home">หน้าแรก</a>
+    <a class="footer-link" href="#map">แผนที่</a>
+    <a class="footer-link" href="#principles">หลักการ</a>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
